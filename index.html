@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Selah</title>
+    <meta
+      name="description"
+      content="Selah — balancing feelings and needs with scripture. Thirty-eight feelings, each with the need underneath it, the action that brings it back into balance, and Bible passages (quoted) to meditate on."
+    />
+    <link rel="stylesheet" href="styles.css?v=20261204" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to the feelings</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <h1 id="title"></h1>
+        <p class="subtitle" id="subtitle"></p>
+        <p class="intro" id="intro"></p>
+        <p class="note" id="note" role="note"></p>
+
+        <div class="controls">
+          <div class="search-field">
+            <label class="visually-hidden" for="search">Search feelings</label>
+            <input
+              type="search"
+              id="search"
+              placeholder="Search a feeling, need, or passage…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="search-help"
+            />
+            <span id="search-help" class="visually-hidden"
+              >Filters the feelings below as you type, including the quoted
+              scripture text. Matching passages open automatically.</span
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="content" tabindex="-1" aria-label="The feelings"></main>
+
+    <p class="no-results" id="no-results" role="status" hidden>
+      No feelings match that search. Try another word.
+    </p>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-main">
+          <p id="footer-note"></p>
+          <nav class="downloads" aria-label="Printable versions">
+            <span class="downloads-label">Print your own</span>
+            <a href="downloads/selah-half-booklet.pdf"
+               download="Selah (half-sheet booklet).pdf">
+              Half-sheet booklet (PDF)</a>
+            <a href="downloads/selah-pocket-booklet.pdf"
+               download="Selah (pocket booklet).pdf">
+              Pocket booklet (PDF)</a>
+            <a href="downloads/selah-read.pdf"
+               download="Selah.pdf">
+              Read on screen (PDF)</a>
+            <a href="downloads/selah-fold-test.pdf"
+               download="Selah booklet fold test.pdf">
+              Fold test (PDF)</a>
+          </nav>
+        </div>
+        <button type="button" id="to-top" class="to-top">↑ Back to top</button>
+      </div>
+    </footer>
+
+    <script src="data.js?v=20261204"></script>
+    <script src="verses.js?v=20261204"></script>
+    <script src="app.js?v=20261204"></script>
+  </body>
+</html>

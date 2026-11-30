@@ -1,0 +1,591 @@
+/* Selah — fully self-contained. Serif type (Fraunces headings, Newsreader body),
+   self-hosted. Palette tuned for high text/background contrast in light & dark.
+   Base size is generous (~16pt) for easier reading when eyes are tired or teary. */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/fraunces-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("fonts/newsreader-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-latin.woff2") format("woff2");
+}
+
+:root {
+  --head: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+
+  /* Light theme — body ink ~15:1 on raised, meta text meets WCAG AA. */
+  --bg: #f4f2ec;
+  --bg-raised: #ffffff;
+  --ink: #1d1c19;        /* ~15.8:1 on #fff */
+  --ink-soft: #46443f;   /* ~9.1:1  on #fff */
+  --ink-faint: #63615a;  /* ~5.6:1  on #fff (AA for small text) */
+  --line: #e0dbd0;
+  --accent: #655a44;     /* ~6.6:1 on #fff */
+  --accent-ink: #514732; /* ~8.6:1 on #fff */
+  --scripture: #345068;  /* ~7.2:1 on scripture-bg */
+  --scripture-bg: #eceff3;
+  --scripture-ink: #1d1c19;
+  --keep: #3f5938;       /* ~6.5:1 on keep-bg */
+  --keep-bg: #e7efe2;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(50, 42, 24, 0.05), 0 8px 24px rgba(50, 42, 24, 0.06);
+  --focus: #2b5bb5;
+  --radius: 14px;
+  --maxw: 780px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141210;
+    --bg-raised: #1e1b17;
+    --ink: #f1ece2;        /* ~15:1 on raised */
+    --ink-soft: #c6c1b5;   /* ~9.6:1 */
+    --ink-faint: #99948a;  /* ~5.3:1 (AA) */
+    --line: #332f28;
+    --accent: #c6b791;
+    --accent-ink: #d6c9ab;
+    --scripture: #a9bfd4;
+    --scripture-bg: #222933;
+    --scripture-ink: #f1ece2;
+    --keep: #a9c49d;
+    --keep-bg: #1f2a1d;
+    --on-accent: #1a1713;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
+    --focus: #8ab4ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.333rem; /* ~21px / 16pt base for comfortable reading */
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* keyboard focus — always visible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* skip link */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3.5rem;
+  z-index: 10;
+  background: var(--bg-raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  padding: 2.75rem 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--bg-raised), var(--bg));
+}
+
+h1#title {
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 7vw, 3.25rem);
+  line-height: 1.08;
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-family: var(--head);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.25rem, 3.2vw, 1.6rem);
+  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+}
+
+.intro {
+  max-width: 62ch;
+  color: var(--ink-soft);
+  margin: 0 0 1.1rem;
+}
+
+.note {
+  max-width: 62ch;
+  background: var(--scripture-bg);
+  border-left: 4px solid var(--scripture);
+  color: var(--scripture-ink);
+  padding: 0.9rem 1.05rem;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  margin: 0 0 1.75rem;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.search-field {
+  flex: 1 1 260px;
+}
+
+#search {
+  width: 100%;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.7rem 0.95rem;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1px solid var(--ink-faint);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+#search::placeholder {
+  color: var(--ink-faint);
+}
+
+/* ---------- Content ---------- */
+main.wrap {
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 1rem;
+}
+
+.card.keep {
+  border-color: color-mix(in srgb, var(--keep) 45%, var(--line));
+}
+
+.feeling {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.card.keep .feeling {
+  color: var(--keep);
+}
+
+.row {
+  margin: 0 0 0.85rem;
+}
+
+.label {
+  display: block;
+  font-family: var(--head);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 0.2rem;
+}
+
+.card.keep .label {
+  color: var(--keep);
+}
+
+.row p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.row.need p {
+  color: var(--ink-soft);
+}
+
+/* ---------- Scripture (quoted) ---------- */
+.row.scripture {
+  margin-bottom: 0;
+}
+
+.passages {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.35rem;
+}
+
+.passage {
+  border-left: 4px solid var(--scripture);
+  background: var(--scripture-bg);
+  border-radius: 0 8px 8px 0;
+}
+
+/* the citation — click to expand the quoted passage */
+.passage-ref {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--scripture);
+  padding: 0.6rem 0.95rem;
+  cursor: pointer;
+  list-style: none; /* hide default disclosure triangle (Firefox) */
+}
+
+/* hide default disclosure marker (WebKit/Blink) */
+.passage-ref::-webkit-details-marker {
+  display: none;
+}
+
+/* custom chevron that rotates when open */
+.passage-ref::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: 0.15em;
+  border-right: 2px solid var(--scripture);
+  border-bottom: 2px solid var(--scripture);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.passage[open] > .passage-ref::before {
+  transform: rotate(45deg);
+}
+
+.passage-ref:hover {
+  color: var(--accent-ink);
+}
+
+.passage-ref:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.passage-body {
+  padding: 0 0.95rem 0.75rem 1.45rem;
+}
+
+.passage-text {
+  margin: 0;
+  color: var(--scripture-ink);
+  font-size: 1.15rem;
+  line-height: 1.68;
+}
+
+.passage-text .vnum {
+  font-family: var(--head);
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--ink-faint);
+  vertical-align: 0.35em;
+  margin: 0 0.2em 0 0.1em;
+  user-select: none;
+}
+
+.passage-text .vnum:first-child {
+  margin-left: 0;
+}
+
+.passage-missing {
+  margin: 0;
+  color: var(--ink-faint);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* ---------- No results ---------- */
+.no-results {
+  max-width: var(--maxw);
+  margin: 1rem auto 3rem;
+  padding: 0 1.25rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.75rem 0 2.5rem;
+  background: var(--bg-raised);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.footer-main {
+  flex: 1 1 320px;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  max-width: 54ch;
+}
+
+/* ---------- Download links ---------- */
+.downloads {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.9rem;
+}
+
+.downloads-label {
+  font-family: var(--head);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.downloads a {
+  font-family: var(--head);
+  font-size: 0.95rem;
+  color: var(--accent-ink);
+  text-decoration: none;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.downloads a:hover,
+.downloads a:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.to-top {
+  font-family: var(--head);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+  background: var(--bg);
+  border: 1px solid var(--ink-faint);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 1.25rem;
+  }
+  .site-header {
+    padding-top: 2rem;
+  }
+}
+
+/* ---------- Print / PDF ----------
+   Every passage is expanded (app.js opens them on beforeprint) and each
+   feeling prints on its own page. Backgrounds are dropped for clean,
+   toner-friendly black-on-white type. */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-raised: #ffffff;
+    --ink: #000000;
+    --ink-soft: #222222;
+    --ink-faint: #444444;
+    --line: #bbbbbb;
+    --accent: #333333;
+    --accent-ink: #000000;
+    --scripture: #333333;
+    --scripture-bg: #ffffff;
+    --scripture-ink: #000000;
+    --keep: #333333;
+    --keep-bg: #ffffff;
+    --shadow: none;
+  }
+
+  @page {
+    margin: 1.6cm;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* interface chrome has no place in print */
+  .skip-link,
+  .controls,
+  .site-footer,
+  .downloads,
+  .to-top,
+  .no-results {
+    display: none !important;
+  }
+
+  /* title block on the first page */
+  .site-header {
+    border: none;
+    background: none;
+    padding: 0 0 0.5rem;
+  }
+  h1#title {
+    font-size: 26pt;
+  }
+  .subtitle {
+    font-size: 15pt;
+  }
+  .note {
+    break-inside: avoid;
+    background: none;
+    border-left: 3px solid #999999;
+  }
+
+  .cards {
+    display: block;
+    gap: 0;
+  }
+
+  /* one feeling per page */
+  .card {
+    page-break-before: always;
+    break-before: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .feeling {
+    font-size: 20pt;
+    margin-bottom: 0.6rem;
+  }
+
+  /* always show the full quoted scripture */
+  details.passage {
+    background: none;
+    border-left: 3px solid #999999;
+    break-inside: avoid;
+  }
+  details.passage > .passage-body {
+    display: block !important;
+  }
+  .passage-ref {
+    cursor: auto;
+    padding: 0.25rem 0 0.1rem 0.6rem;
+  }
+  .passage-ref::before {
+    display: none;
+  }
+  .passage-body {
+    padding: 0 0 0.45rem 0.6rem;
+  }
+  .passage-text {
+    font-size: 12pt;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+}
