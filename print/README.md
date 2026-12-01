@@ -23,7 +23,6 @@ cut piles in order and staple** — no sorting of individual pages.
 make            # build both editions (screen PDF + imposed booklet)
 make half       # just the half-sheet edition
 make quarter    # just the quarter-sheet (pocket) edition
-make cuttest    # numbered sheets to rehearse the cut-and-stack on scrap paper
 make SCHEME=fold half   # the old fold/nested imposition instead of cut-and-stack
 make clean      # remove build intermediates (keeps the PDFs)
 python3 impose.py --check   # verify the cut-and-stack ordering (no printing)
@@ -47,8 +46,6 @@ sudo apt install texlive-xetex texlive-latex-extra fonts-texgyre   # Debian
 | `selah-half-booklet.pdf`     | Those pages laid 2-up on landscape Letter (10 sheets), cut-and-stack. |
 | `selah-quarter-screen.pdf`   | 40 pages, 4.25×5.5 in, one page per page. Read on a phone, or feed the imposition. |
 | `selah-quarter-booklet.pdf`  | The same 4-up on Letter (5 sheets), cut-and-stack. |
-| `selah-cuttest-booklet.pdf`  | 16 numbered pages imposed like the booklet. Print on scrap to rehearse the cut and the pile order. |
-| `selah-cuttest-pocket.pdf`   | 16 numbered pages imposed like the pocket book. Same, for the 2-cut version. |
 
 ## How to print, cut, and stack
 
@@ -72,10 +69,8 @@ sudo apt install texlive-xetex texlive-latex-extra fonts-texgyre   # Debian
    then bottom-right**. That's pages 1→40 in order.
 4. Staple or pamphlet-stitch the **left (spine) edge**.
 
-Run `make cuttest` and do it once with the numbered sheets first — the big
-numbers show at a glance whether the cut lands clean and the piles stack 1, 2,
-3 … in order. If a pile comes out reversed, your printer stacks pages the
-opposite way; flip the sheet order before cutting.
+Do a test run on scrap paper first. If a pile comes out reversed, your printer
+stacks pages the opposite way; flip the sheet order before cutting.
 
 ### If the pocket's front and back cut lines don't line up
 
@@ -88,7 +83,7 @@ the **default is 9**, calibrated for this author's printer — so a plain `make`
 already produces registered pockets, downloads included.
 
 ```bash
-make cuttest                 # rehearse the default: print, hold to the light
+make quarter                 # the default pocket (BACKSHIFT=9, pre-registered)
 make BACKSHIFT=0 quarter     # a printer-neutral pocket (no compensation)
 make BACKSHIFT=11 quarter    # a different printer: retune and re-check
 ```

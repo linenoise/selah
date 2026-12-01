@@ -176,7 +176,7 @@ h1#title {
 }
 
 .note {
-  max-width: 62ch;
+  max-width: none;
   background: var(--scripture-bg);
   border-left: 4px solid var(--scripture);
   color: var(--scripture-ink);
@@ -213,6 +213,39 @@ h1#title {
 
 #search::placeholder {
   color: var(--ink-faint);
+}
+
+/* ---------- Jump-to-a-feeling list (table of contents) ---------- */
+.toc {
+  margin-top: 1.4rem;
+  line-height: 1.95;
+  color: var(--ink-soft);
+}
+
+.toc-label {
+  font-family: var(--head);
+  font-weight: 600;
+  margin-right: 0.5rem;
+  color: var(--ink);
+}
+
+.toc-link {
+  color: var(--accent-ink);
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+.toc-link:hover,
+.toc-link:focus-visible {
+  text-decoration: underline;
+}
+
+.toc-link:not(:last-of-type)::after {
+  content: "–";
+  margin: 0 0.4rem;
+  color: var(--ink-faint);
+  text-transform: none;
+  text-decoration: none;
 }
 
 /* ---------- Content ---------- */
@@ -410,6 +443,23 @@ main.wrap {
   max-width: 54ch;
 }
 
+.credit {
+  margin-top: 0.6rem !important;
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+.credit a {
+  color: var(--accent-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.credit a:hover,
+.credit a:focus-visible {
+  border-bottom-color: currentColor;
+}
+
 /* ---------- Download links ---------- */
 .downloads {
   margin-top: 1rem;
@@ -514,6 +564,7 @@ main.wrap {
   /* interface chrome has no place in print */
   .skip-link,
   .controls,
+  .toc,
   .site-footer,
   .downloads,
   .to-top,

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  30 NOV 2026 17:30
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  30 NOV 2026 22:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -768,15 +768,15 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `FrauncesHead' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `FrauncesHeadMedium' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
  [1
 
 ] [2
 
 ]
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `FrauncesHeadMedium' (encoding: TU).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
 
 Package fontspec Info: 
 (fontspec)             Font family 'FrauncesHeadMedium(1)' created for font
@@ -887,10 +887,10 @@ L3 programming layer <2026-01-19>
 Here is how much of TeX's memory you used:
  6533 strings out of 468168
  159403 string characters out of 5432815
- 641926 words of memory out of 5000000
+ 641977 words of memory out of 5000000
  35217 multiletter control sequences out of 15000+600000
  627945 words of font info for 68 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 88i,5n,107p,1008b,350s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,5n,107p,1008b,349s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on selah-half-screen.pdf (40 pages).

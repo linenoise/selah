@@ -116,7 +116,7 @@
     card.appendChild(needRow);
 
     var restoreRow = el("div", "row restore");
-    restoreRow.appendChild(el("span", "label", met ? "Sustain it" : "Balance"));
+    restoreRow.appendChild(el("span", "label", met ? "Sustain" : "Balance"));
     restoreRow.appendChild(el("p", null, entry.restore));
     card.appendChild(restoreRow);
 
@@ -135,6 +135,19 @@
       cards.appendChild(buildCard(entry));
     });
     main.appendChild(cards);
+  }
+
+  /* ---------- Jump-to list (table of contents) ---------- */
+  function buildToc() {
+    var toc = $("#toc");
+    if (!toc) return;
+    toc.textContent = "";
+    toc.appendChild(el("span", "toc-label", "I’m feeling:"));
+    sortedEntries().forEach(function (entry) {
+      var a = el("a", "toc-link", entry.feeling);
+      a.href = "#feeling-" + slug(entry.feeling);
+      toc.appendChild(a);
+    });
   }
 
   /* ---------- Search ---------- */
@@ -217,6 +230,7 @@
 
   fillHeader();
   buildContent();
+  buildToc();
   wireSearch();
   wireTop();
   wirePrint();

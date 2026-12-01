@@ -336,7 +336,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":7,
-"t":"But Yahweh said to Samuel, “Don’t look on his face, or on the height of his stature, because I have rejected him; for I don’t see as man sees. For man looks at the outward appearance, but Yahweh looks at the heart.”"
+"t":"But the LORD said to Samuel, “Don’t look on his face, or on the height of his stature, because I have rejected him; for I don’t see as man sees. For man looks at the outward appearance, but the LORD looks at the heart.”"
 }
 ],
 "kjv":[
@@ -422,7 +422,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":9,
-"t":"A man’s heart plans his course, but Yahweh directs his steps."
+"t":"A man’s heart plans his course, but the LORD directs his steps."
 }
 ],
 "kjv":[
@@ -616,7 +616,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":28,
-"t":"But it is good for me to come close to God. I have made the Lord Yahweh my refuge, that I may tell of all your works."
+"t":"But it is good for me to come close to God. I have made the Lord GOD my refuge, that I may tell of all your works."
 }
 ],
 "kjv":[
@@ -768,7 +768,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":18,
-"t":"Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit."
+"t":"The LORD is near to those who have a broken heart, and saves those who have a crushed spirit."
 }
 ],
 "kjv":[
@@ -794,7 +794,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":8,
-"t":"Yahweh will command his loving kindness in the daytime. In the night his song shall be with me: a prayer to the God of my life."
+"t":"The LORD will command his loving kindness in the daytime. In the night his song shall be with me: a prayer to the God of my life."
 },
 {
 "v":9,
@@ -974,7 +974,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":8,
-"t":"“For my thoughts are not your thoughts, and your ways are not my ways,” says Yahweh."
+"t":"“For my thoughts are not your thoughts, and your ways are not my ways,” says the LORD."
 },
 {
 "v":9,
@@ -1008,7 +1008,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":22,
-"t":"It is because of Yahweh’s loving kindnesses that we are not consumed, because his compassion doesn’t fail."
+"t":"It is because of the LORD’s loving kindnesses that we are not consumed, because his compassion doesn’t fail."
 },
 {
 "v":23,
@@ -1016,7 +1016,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":24,
-"t":"“Yahweh is my portion,” says my soul. “Therefore I will hope in him.”"
+"t":"“the LORD is my portion,” says my soul. “Therefore I will hope in him.”"
 }
 ],
 "kjv":[
@@ -1050,7 +1050,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":1,
-"t":"I waited patiently for Yahweh. He turned to me, and heard my cry."
+"t":"I waited patiently for the LORD. He turned to me, and heard my cry."
 },
 {
 "v":2,
@@ -1058,7 +1058,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":3,
-"t":"He has put a new song in my mouth, even praise to our God. Many shall see it, and fear, and shall trust in Yahweh."
+"t":"He has put a new song in my mouth, even praise to our God. Many shall see it, and fear, and shall trust in the LORD."
 }
 ],
 "kjv":[
@@ -1112,7 +1112,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":2,
-"t":"Blessed is the man to whom Yahweh doesn’t impute iniquity, in whose spirit there is no deceit."
+"t":"Blessed is the man to whom the LORD doesn’t impute iniquity, in whose spirit there is no deceit."
 },
 {
 "v":3,
@@ -1124,7 +1124,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":5,
-"t":"I acknowledged my sin to you. I didn’t hide my iniquity. I said, I will confess my transgressions to Yahweh, and you forgave the iniquity of my sin. Selah."
+"t":"I acknowledged my sin to you. I didn’t hide my iniquity. I said, I will confess my transgressions to the LORD, and you forgave the iniquity of my sin. Selah."
 }
 ],
 "kjv":[
@@ -1284,7 +1284,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":4,
-"t":"I sought Yahweh, and he answered me, and delivered me from all my fears."
+"t":"I sought the LORD, and he answered me, and delivered me from all my fears."
 },
 {
 "v":5,
@@ -1320,7 +1320,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":8,
-"t":"Don’t rejoice against me, my enemy. When I fall, I will arise. When I sit in darkness, Yahweh will be a light to me."
+"t":"Don’t rejoice against me, my enemy. When I fall, I will arise. When I sit in darkness, the LORD will be a light to me."
 }
 ],
 "kjv":[
@@ -1334,11 +1334,11 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":10,
-"t":"Moses said to Yahweh, “O Lord, I am not eloquent, neither before now, nor since you have spoken to your servant; for I am slow of speech, and of a slow tongue.”"
+"t":"Moses said to the LORD, “O Lord, I am not eloquent, neither before now, nor since you have spoken to your servant; for I am slow of speech, and of a slow tongue.”"
 },
 {
 "v":11,
-"t":"Yahweh said to him, “Who made man’s mouth? Or who makes one mute, or deaf, or seeing, or blind? Isn’t it I, Yahweh?"
+"t":"The LORD said to him, “Who made man’s mouth? Or who makes one mute, or deaf, or seeing, or blind? Isn’t it I, the LORD?"
 },
 {
 "v":12,
@@ -1408,7 +1408,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":8,
-"t":"Yahweh himself is who goes before you. He will be with you. He will not fail you nor forsake you. Don’t be afraid. Don’t be discouraged.”"
+"t":"The LORD himself is who goes before you. He will be with you. He will not fail you nor forsake you. Don’t be afraid. Don’t be discouraged.”"
 }
 ],
 "kjv":[
@@ -1458,7 +1458,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":10,
-"t":"When my father and my mother forsake me, then Yahweh will take me up."
+"t":"When my father and my mother forsake me, then the LORD will take me up."
 }
 ],
 "kjv":[
@@ -1530,7 +1530,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":1,
-"t":"Yahweh, you have searched me, and you know me."
+"t":"The LORD, you have searched me, and you know me."
 },
 {
 "v":2,
@@ -1542,7 +1542,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":4,
-"t":"For there is not a word on my tongue, but, behold, Yahweh, you know it altogether."
+"t":"For there is not a word on my tongue, but, behold, the LORD, you know it altogether."
 }
 ],
 "kjv":[
@@ -1602,7 +1602,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":22,
-"t":"Cast your burden on Yahweh, and he will sustain you. He will never allow the righteous to be moved."
+"t":"Cast your burden on the LORD, and he will sustain you. He will never allow the righteous to be moved."
 }
 ],
 "kjv":[
@@ -1696,7 +1696,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":28,
-"t":"Haven’t you known? Haven’t you heard? The everlasting God, Yahweh, The Creator of the ends of the earth, doesn’t faint. He isn’t weary. His understanding is unsearchable."
+"t":"Haven’t you known? Haven’t you heard? The everlasting God, the LORD, The Creator of the ends of the earth, doesn’t faint. He isn’t weary. His understanding is unsearchable."
 },
 {
 "v":29,
@@ -1708,7 +1708,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":31,
-"t":"But those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."
+"t":"But those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."
 }
 ],
 "kjv":[
@@ -1734,7 +1734,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":1,
-"t":"Yahweh is my shepherd: I shall lack nothing."
+"t":"The LORD is my shepherd: I shall lack nothing."
 },
 {
 "v":2,
@@ -1778,7 +1778,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":4,
-"t":"But he himself went a day’s journey into the wilderness, and came and sat down under a juniper tree. Then he requested for himself that he might die, and said, “It is enough. Now, O Yahweh, take away my life; for I am not better than my fathers.”"
+"t":"But he himself went a day’s journey into the wilderness, and came and sat down under a juniper tree. Then he requested for himself that he might die, and said, “It is enough. Now, O LORD, take away my life; for I am not better than my fathers.”"
 },
 {
 "v":5,
@@ -1790,7 +1790,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":7,
-"t":"Yahweh’s angel came again the second time, and touched him, and said, “Arise and eat, because the journey is too great for you.”"
+"t":"The LORD’s angel came again the second time, and touched him, and said, “Arise and eat, because the journey is too great for you.”"
 },
 {
 "v":8,
@@ -1876,7 +1876,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":18,
-"t":"When I said, “My foot is slipping!” Your loving kindness, Yahweh, held me up."
+"t":"When I said, “My foot is slipping!” Your loving kindness, the LORD, held me up."
 },
 {
 "v":19,
@@ -2052,7 +2052,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":5,
-"t":"Trust in Yahweh with all your heart, and don’t lean on your own understanding."
+"t":"Trust in the LORD with all your heart, and don’t lean on your own understanding."
 },
 {
 "v":6,
@@ -2186,7 +2186,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":11,
-"t":"I will remember Yah’s deeds; for I will remember your wonders of old."
+"t":"I will remember the LORD’s deeds; for I will remember your wonders of old."
 },
 {
 "v":12,
@@ -2296,11 +2296,11 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":13,
-"t":"I am still confident of this: I will see the goodness of Yahweh in the land of the living."
+"t":"I am still confident of this: I will see the goodness of the LORD in the land of the living."
 },
 {
 "v":14,
-"t":"Wait for Yahweh. Be strong, and let your heart take courage. Yes, wait for Yahweh."
+"t":"Wait for the LORD. Be strong, and let your heart take courage. Yes, wait for the LORD."
 }
 ],
 "kjv":[
@@ -2362,7 +2362,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":24,
-"t":"This is the day that Yahweh has made. We will rejoice and be glad in it!"
+"t":"This is the day that the LORD has made. We will rejoice and be glad in it!"
 }
 ],
 "kjv":[
@@ -2376,7 +2376,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":10,
-"t":"Then he said to them, “Go your way. Eat the fat, drink the sweet, and send portions to him for whom nothing is prepared, for today is holy to our Lord. Don’t be grieved, for the joy of Yahweh is your strength.”"
+"t":"Then he said to them, “Go your way. Eat the fat, drink the sweet, and send portions to him for whom nothing is prepared, for today is holy to our Lord. Don’t be grieved, for the joy of the LORD is your strength.”"
 }
 ],
 "kjv":[
@@ -2452,7 +2452,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":5,
-"t":"For Yahweh is good. His loving kindness endures forever, his faithfulness to all generations."
+"t":"For the LORD is good. His loving kindness endures forever, his faithfulness to all generations."
 }
 ],
 "kjv":[
@@ -2470,11 +2470,11 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":1,
-"t":"Praise Yahweh, my soul! All that is within me, praise his holy name!"
+"t":"Praise the LORD, my soul! All that is within me, praise his holy name!"
 },
 {
 "v":2,
-"t":"Praise Yahweh, my soul, and don’t forget all his benefits;"
+"t":"Praise the LORD, my soul, and don’t forget all his benefits;"
 },
 {
 "v":3,
@@ -2558,7 +2558,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":8,
-"t":"In peace I will both lay myself down and sleep, for you, Yahweh alone, make me live in safety."
+"t":"In peace I will both lay myself down and sleep, for you, the LORD alone, make me live in safety."
 }
 ],
 "kjv":[
@@ -2572,7 +2572,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":11,
-"t":"For I know the thoughts that I think toward you,” says Yahweh, “thoughts of peace, and not of evil, to give you hope and a future."
+"t":"For I know the thoughts that I think toward you,” says the LORD, “thoughts of peace, and not of evil, to give you hope and a future."
 }
 ],
 "kjv":[
@@ -2688,7 +2688,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":9,
-"t":"Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go.”"
+"t":"Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for the LORD your God is with you wherever you go.”"
 }
 ],
 "kjv":[
@@ -2724,7 +2724,7 @@ window.SELAH_VERSES = {
 },
 {
 "v":31,
-"t":"But those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."
+"t":"But those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."
 }
 ],
 "kjv":[
@@ -2790,7 +2790,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":17,
-"t":"Yahweh, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing."
+"t":"The LORD, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing."
 }
 ],
 "kjv":[
@@ -2898,7 +2898,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":7,
-"t":"For the Lord Yahweh will help me. Therefore I have not been confounded. Therefore I have set my face like a flint, and I know that I shall not be disappointed."
+"t":"For the Lord GOD will help me. Therefore I have not been confounded. Therefore I have set my face like a flint, and I know that I shall not be disappointed."
 }
 ],
 "kjv":[
@@ -2912,7 +2912,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":7,
-"t":"Rest in Yahweh, and wait patiently for him. Don’t fret because of him who prospers in his way, because of the man who makes wicked plots happen."
+"t":"Rest in the LORD, and wait patiently for him. Don’t fret because of him who prospers in his way, because of the man who makes wicked plots happen."
 }
 ],
 "kjv":[
@@ -3006,7 +3006,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":8,
-"t":"I have set Yahweh always before me. Because he is at my right hand, I shall not be moved."
+"t":"I have set the LORD always before me. Because he is at my right hand, I shall not be moved."
 }
 ],
 "kjv":[
@@ -3020,7 +3020,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":10,
-"t":"Yahweh’s name is a strong tower: the righteous run to him, and are safe."
+"t":"The LORD’s name is a strong tower: the righteous run to him, and are safe."
 }
 ],
 "kjv":[
@@ -3070,7 +3070,7 @@ window.SELAH_VERSES = {
 "web":[
 {
 "v":6,
-"t":"Be strong and courageous. Don’t be afraid or scared of them; for Yahweh your God himself is who goes with you. He will not fail you nor forsake you.”"
+"t":"Be strong and courageous. Don’t be afraid or scared of them; for the LORD your God himself is who goes with you. He will not fail you nor forsake you.”"
 }
 ],
 "kjv":[

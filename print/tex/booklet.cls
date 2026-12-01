@@ -151,6 +151,9 @@
     {\headfont\fontsize{\sz@title}{\sz@titlel}\selectfont #1\par}
     \vspace{3.5mm}%
     {\headfont\itshape\fontsize{\sz@sub}{\sz@subl}\selectfont\color{soft} #2\par}%
+    \vspace{6mm}%
+    {\headlight\fontsize{\sz@body}{\sz@bodyl}\selectfont\color{cite}%
+     https://selah.stayskal.com\par}%
     \vfill
   }%
   \vskip 5mm

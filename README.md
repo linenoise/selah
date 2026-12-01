@@ -49,29 +49,30 @@ instead of a cached copy.
 
 ## Printable booklets
 
-The same content can be printed, folded, and stapled into a booklet, in two
-sizes. Both give **each feeling its own page**, set in **large type with the
-smallest safe margins** so they stay readable in dim light. Each page is filled
-with **as much scripture as fits** (shortest passages first); anything left over
-is listed as references to open in your own Bible. Each book is **40 pages** — a
-multiple of four, so it folds into full sheets with no stray blanks. The PDFs
-live in `downloads/` and are linked in the page footer:
+The same content can be printed and bound into a booklet, in two sizes. Both
+give **each feeling its own page**, set in readable type with the smallest safe
+margins. Each page is filled with **as much scripture as fits** (shortest
+passages first); anything left over is listed as plain references in the same
+Scripture section. Each book is **40 pages** — a multiple of four, so it fills
+whole sheets with no stray blanks. Binding is **cut-and-stack**: print
+double-sided, cut the stack, then stack the cut piles in order and staple — no
+sorting of individual pages. The PDFs live in `downloads/` and are linked in the
+page footer:
 
 - `selah-half-booklet.pdf` — **half-sheet** (5.5 × 8.5 in), two pages per
-  landscape Letter sheet. Print double-sided (flip on the **short** edge), fold
-  the whole stack down the middle, one staple through the fold. **10 sheets.**
-  The roomiest, kindest read and the easiest to make.
+  landscape Letter sheet. Print double-sided (flip on the **short** edge), cut
+  each sheet once down the middle, put the left pile on the right, staple the
+  spine. **10 sheets.**
 - `selah-pocket-booklet.pdf` — **quarter-sheet** pocket book (4.25 × 5.5 in),
   four pages per Letter sheet. Print double-sided (flip on the **long** edge),
-  fold each sheet twice, stack, staple the spine. **5 sheets** (40 is a multiple
-  of 8, so every sheet is full — no blank pages).
+  cut each sheet twice, stack the four quadrant piles in order, staple the
+  spine. **5 sheets** (40 is a multiple of 8, so every sheet is full).
 - `selah-read.pdf` — one book page per page, for reading on a screen.
-- `selah-fold-test.pdf` — a numbered sheet to rehearse the pocket fold on scrap.
 
 Both are built by a small LaTeX pipeline in `print/` from this same `data.js` +
 `verses.js`, so the books and the page stay in sync. See
-[`print/README.md`](print/README.md) for how to rebuild them and how to fold and
-staple a copy.
+[`print/README.md`](print/README.md) for how to rebuild them and how to print,
+cut, and stack a copy.
 
 ## Editing content
 

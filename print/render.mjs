@@ -112,9 +112,13 @@ function buildBody({ file, trim }) {
 
   // one title page: name + subtitle (top half), the description and the
   // crisis footer (bottom half). The note flows as one paragraph.
+  // On the title page the crisis note breaks to a new line before the
+  // "In a mental-health crisis…" sentence (a forced break, booklet only —
+  // the website keeps the note as one flowing paragraph).
+  const note = tex(DATA.note).replace(/(doctor\.)\s+(In\b)/, "$1\\\\$2");
   w(
     `\\titleleaf{${tex(DATA.title)}}{${tex(DATA.subtitle)}}` +
-      `{${tex(DATA.intro)}}{${tex(DATA.note)}}`
+      `{${tex(DATA.intro)}}{${note}}`
   );
 
   // contents — the feelings at a glance

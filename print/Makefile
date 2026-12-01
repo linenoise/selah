@@ -3,7 +3,6 @@
 #   make             build both editions (screen + imposed booklet)
 #   make quarter     the 4.25x5.5 pocket edition (4-up, cut twice, stack)
 #   make half        the 5.5x8.5 edition (2-up, cut once, stack)
-#   make cuttest     numbered sheets to rehearse the cut-and-stack on scrap
 #   make SCHEME=fold …   the old fold/nested imposition instead of cut-and-stack
 #   make clean       remove build intermediates (keeps the PDFs)
 #
@@ -26,7 +25,8 @@ SCHEME  ?= cut
 # duplex registration drift (the back prints low). 1/8 inch = 9 pt. The default
 # is calibrated for this author's printer, so every build — including the
 # downloads — comes out registered; `make BACKSHIFT=0 quarter` for a neutral
-# file, or another number for a different printer (verify with `make cuttest`).
+# file, or another number for a different printer (print one and hold it to the
+# light to check the front and back cut lines coincide).
 BACKSHIFT ?= 9
 LATEXOPTS := -interaction=nonstopmode -halt-on-error
 
@@ -40,7 +40,7 @@ Q_BOOKLET := $(BUILD)/selah-quarter-booklet.pdf
 H_SCREEN  := $(BUILD)/selah-half-screen.pdf
 H_BOOKLET := $(BUILD)/selah-half-booklet.pdf
 
-.PHONY: all quarter half cuttest clean distclean check-latex help
+.PHONY: all quarter half clean distclean check-latex help
 
 all: quarter half
 quarter: $(Q_SCREEN) $(Q_BOOKLET)
@@ -94,39 +94,6 @@ $(H_BOOKLET): $(H_SCREEN) impose.py | check-latex
 	  && $(LATEX) $(LATEXOPTS) -jobname=selah-half-booklet h-impose.tex >h-book.log 2>&1 \
 	  || { echo "see $(BUILD)/h-book.log"; tail -15 $(BUILD)/h-book.log; exit 1; }
 	@echo "built $(H_BOOKLET) ($(SCHEME))"
-
-## Numbered sheets imposed the cut-and-stack way, to rehearse the cut, the
-## duplex flip, and the pile order on scrap paper before a real run. 16 pages
-## each, so the pile stacking across several sheets is exercised.
-##   pocket  -> selah-cuttest-pocket.pdf  (flip LONG edge, cut twice)
-##   booklet -> selah-cuttest-booklet.pdf (flip SHORT edge, cut once)
-define NUMS # $(1)=jobname $(2)=width_in $(3)=height_in
-	@printf '%s\n' \
-	  '\documentclass{article}' \
-	  '\usepackage[paperwidth=$(2)in,paperheight=$(3)in,margin=0pt]{geometry}' \
-	  '\usepackage{tikz}\pagestyle{empty}' \
-	  '\begin{document}\foreach \n in {1,...,16}{%' \
-	  '  \noindent\begin{tikzpicture}\useasboundingbox (0,0) rectangle ($(2)in,$(3)in);' \
-	  '  \node at (0.5*$(2)in,0.5*$(3)in){\fontsize{90}{90}\selectfont\bfseries \n};' \
-	  '  \node at (0.5*$(2)in,0.86*$(3)in){\Large $$\uparrow$$ top};\end{tikzpicture}\clearpage}' \
-	  '\end{document}' > $(BUILD)/$(1).tex
-	@cd $(BUILD) && $(LATEX) $(LATEXOPTS) $(1).tex >/dev/null 2>&1
-endef
-
-cuttest: | check-latex
-	@mkdir -p $(BUILD)
-	$(call NUMS,nums-q,4.25,5.5)
-	@python3 impose.py --size quarter --scheme cut --back-dy $(BACKSHIFT) \
-	  --pages 16 --source nums-q.pdf --out $(BUILD)/cuttest-q.tex
-	@cd $(BUILD) && $(LATEX) $(LATEXOPTS) -jobname=selah-cuttest-pocket cuttest-q.tex >/dev/null 2>&1 \
-	  && $(LATEX) $(LATEXOPTS) -jobname=selah-cuttest-pocket cuttest-q.tex >/dev/null 2>&1
-	$(call NUMS,nums-h,5.5,8.5)
-	@python3 impose.py --size half --scheme cut --pages 16 \
-	  --source nums-h.pdf --out $(BUILD)/cuttest-h.tex
-	@cd $(BUILD) && $(LATEX) $(LATEXOPTS) -jobname=selah-cuttest-booklet cuttest-h.tex >/dev/null 2>&1 \
-	  && $(LATEX) $(LATEXOPTS) -jobname=selah-cuttest-booklet cuttest-h.tex >/dev/null 2>&1
-	@rm -f $(BUILD)/nums-q.pdf $(BUILD)/nums-h.pdf
-	@echo "built $(BUILD)/selah-cuttest-pocket.pdf and selah-cuttest-booklet.pdf"
 
 check-latex:
 	@command -v $(LATEX) >/dev/null 2>&1 || { \

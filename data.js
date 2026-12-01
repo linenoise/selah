@@ -9,11 +9,11 @@ window.SELAH_DATA = {
   intro:
     "Thirty-eight feelings, listed by name. Each gives the need underneath the feeling, the actions that help bring it back into balance, and Bible passages to read slowly and sit with.",
   note:
-    "Hopelessness or numbness that lasts more than a couple of weeks is worth bringing to a pastor, counselor, or doctor. In a mental-health crisis, call or text 988 — the U.S. Suicide & Crisis Lifeline.",
+    "Hopelessness or numbness that lasts more than a couple of weeks is worth bringing to a pastor, counselor, or doctor. In a mental-health crisis, call or text 988.",
   entries: [
     {
       feeling: "Abandoned",
-      need: "the assurance that you have not been left — that someone stays",
+      need: "the assurance that you have not been left, that someone stays",
       restore:
         "say out loud who left and how much it hurt, refuse the lie that you are unwanted, and lean into the people and the God who remain",
       scripture: ["Deuteronomy 31:6", "Psalm 27:10", "Isaiah 49:15-16", "Hebrews 13:5"],
@@ -55,7 +55,7 @@ window.SELAH_DATA = {
     },
     {
       feeling: "Condemned",
-      need: "release from the verdict — to know the guilt is answered and the record wiped",
+      need: "release from the verdict, to know the guilt is answered and the record wiped",
       restore:
         "tell apart conviction, which leads you home, from condemnation, which only crushes; confess what is true, and receive the acquittal God has already given",
       scripture: ["Romans 8:1", "John 3:17", "Romans 8:33-34", "Psalm 103:12"],
@@ -216,7 +216,7 @@ window.SELAH_DATA = {
     },
     {
       feeling: "Panicked",
-      need: "to feel the ground again — steadiness in a body that has sounded the alarm",
+      need: "to feel the ground again, steadiness in a body that has sounded the alarm",
       restore:
         "slow your breathing and name what you can see around you, tell the fear it is not in charge, and pray one short verse until your pulse settles",
       scripture: ["Psalm 56:3-4", "Isaiah 41:10", "Psalm 94:18-19", "John 14:27"],
