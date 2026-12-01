@@ -44,21 +44,23 @@ function tex(s) {
     .replace(/"/g, "”")
     .replace(/(\w)'(\w)/g, "$1’$2") // contractions
     .replace(/(^|[\s([])'/g, "$1‘")
-    .replace(/'/g, "’")
-    .replace(/ -- /g, " — ");
+    .replace(/'/g, "’");
 }
 
-/* ---- passage length + fit-as-much-as-possible selection -------------- */
-// Roughly how many characters of body text (the need, the balance line, and
-// the quoted scripture together) a single page holds. Tuned per trim against
-// the actual build so every feeling stays exactly one page: the roomier
-// half-sheet fits more, the small pocket page less. The scripture budget is
-// whatever is left after the need and balance prose, so a feeling with a long
-// balance line simply quotes a little less — the page always fills, never
-// overflows. The shortest passage is always quoted (even if it runs over);
-// after that, each further passage is quoted only while the total stays in
-// budget.
-const PAGE_BUDGET = { half: 740, quarter: 360 };
+/* ---- passage length + fill-the-page selection ------------------------ */
+// Fit each feeling's page by estimating how many LINES it will take, so every
+// page fills to near its own capacity: every reference appears (a full
+// quotation when there is room, otherwise just the citation), and quotations
+// are added shortest-first until the page is as full as it goes without
+// spilling to a second page. Tuned per trim against the actual build.
+//   cpl : characters per line (kept low = a safe over-estimate of wrapping)
+//   cap : total body lines a page holds
+//   oh  : fixed overhead lines (feeling heading + rule + the three labels + gaps)
+const TRIM = {
+  half: { cpl: 50, cap: 39.0, oh: 8.0 },
+  quarter: { cpl: 44, cap: 25.0, oh: 7.5 },
+};
+const ITEM_GAP = 0.4; // the blank gap above each scripture item, in lines
 
 function verseList(ref) {
   const e = VERSES[ref];
@@ -70,25 +72,29 @@ function passageLen(ref) {
   return v.reduce((n, x) => n + (x.t ? x.t.length : 0), 0);
 }
 
-// Return { feat: [refs quoted in full], rest: [refs cited only] }, feat and
-// rest each in the original (canonical) order so the page reads in a sensible
-// sequence. `budget` is how many characters of quoted text this trim's page
-// can hold; passages are chosen shortest-first to fit as many as possible.
-function selectFill(refs, budget) {
-  const withLen = refs.map((r, i) => ({ r, i, len: passageLen(r) }));
-  const byLen = withLen.slice().sort((a, b) => a.len - b.len || a.i - b.i);
-  const chosen = new Set();
-  let used = 0;
+// Return { feat: [refs quoted in full], rest: [refs cited only] }, each in the
+// original (canonical) order. Starts with every reference cited (one line
+// each), then promotes passages to full quotations shortest-first while the
+// estimated line count still fits the page.
+function selectFill(refs, trim, needLen, balanceLen) {
+  const m = TRIM[trim];
+  const lf = (L) => Math.max(1, Math.ceil(L / m.cpl)); // lines for a text block
+  const items = refs.map((r, i) => ({ r, i, len: passageLen(r) }));
+  let lines =
+    m.oh + lf(needLen) + lf(balanceLen) + items.length * (1 + ITEM_GAP);
+  const quoted = new Set();
+  const byLen = items.slice().sort((a, b) => a.len - b.len || a.i - b.i);
   for (const p of byLen) {
-    if (!isFinite(p.len)) continue; // no text on file -> list as a reference
-    if (chosen.size === 0 || used + p.len <= budget) {
-      chosen.add(p.i);
-      used += p.len;
+    if (!isFinite(p.len)) continue; // no text on file -> stays a citation
+    const add = lf(p.len); // quoting adds its text lines (citation line stays)
+    if (quoted.size === 0 || lines + add <= m.cap) {
+      quoted.add(p.i);
+      lines += add;
     }
   }
-  if (chosen.size === 0 && withLen.length) chosen.add(withLen[0].i); // all missing
-  const feat = withLen.filter((x) => chosen.has(x.i)).map((x) => x.r);
-  const rest = withLen.filter((x) => !chosen.has(x.i)).map((x) => x.r);
+  if (quoted.size === 0 && items.length) quoted.add(items[0].i);
+  const feat = items.filter((x) => quoted.has(x.i)).map((x) => x.r);
+  const rest = items.filter((x) => !quoted.has(x.i)).map((x) => x.r);
   return { feat, rest };
 }
 
@@ -100,12 +106,12 @@ const entries = DATA.entries
 // The two trims share the same data but have room for different amounts of
 // quoted text, so each gets its own body file (filled to its own budget) and
 // every feeling still lands on exactly one page.
-function buildBody({ file, budget }) {
+function buildBody({ file, trim }) {
   const out = [];
   const w = (s) => out.push(s);
 
   // one title page: name + subtitle (top half), the description and the
-  // crisis footer (bottom half).
+  // crisis footer (bottom half). The note flows as one paragraph.
   w(
     `\\titleleaf{${tex(DATA.title)}}{${tex(DATA.subtitle)}}` +
       `{${tex(DATA.intro)}}{${tex(DATA.note)}}`
@@ -122,10 +128,11 @@ function buildBody({ file, budget }) {
     const met = !!e.met;
     w(`\\feeling{${tex(e.feeling)}}`);
     w(`\\need{${met ? "Root need (met)" : "Root need"}}{${tex(e.need)}}`);
-    w(`\\restore{${met ? "Sustain it" : "Balance"}}{${tex(e.restore)}}`);
+    w(`\\restore{${met ? "Sustain" : "Balance"}}{${tex(e.restore)}}`);
 
-    const proseLen = (e.need ? e.need.length : 0) + (e.restore ? e.restore.length : 0);
-    const { feat, rest } = selectFill(e.scripture, Math.max(0, budget - proseLen));
+    const needLen = e.need ? e.need.length : 0;
+    const balanceLen = e.restore ? e.restore.length : 0;
+    const { feat, rest } = selectFill(e.scripture, trim, needLen, balanceLen);
     w(`\\scriptureopen`);
     feat.forEach((ref) => {
       const v = verseList(ref);
@@ -133,16 +140,13 @@ function buildBody({ file, budget }) {
         w(`\\passagemissing{${tex(ref)}}`);
         return;
       }
-      const body = v
-        .map((x) => `\\vnum{${tex(String(x.v))}}${tex(x.t)}`)
-        .join(" ");
+      // quoted text only — no inline verse numbers
+      const body = v.map((x) => tex(x.t)).join(" ");
       w(`\\passage{${tex(ref)}}{${body}}`);
     });
-    if (rest.length) {
-      // one reference per line, stacked (not inline)
-      const joined = rest.map((r) => tex(r)).join(" \\\\ ");
-      w(`\\alsoread{${joined}}`);
-    }
+    // the remaining references, each its own line with the same leading gap as
+    // a quoted passage, so the spacing between citations is uniform
+    rest.forEach((ref) => w(`\\alsoread{${tex(ref)}}`));
     w(`\\scriptureclose`);
 
     report.push(
@@ -162,11 +166,11 @@ function buildBody({ file, budget }) {
   writeFileSync(join(here, "build", file), out.join("\n") + "\n");
   console.log(
     `wrote build/${file} — ${entries.length} feelings, ` +
-      `${contentPages + pad} pages (${pad} blank pad), budget ${budget} chars`
+      `${contentPages + pad} pages (${pad} blank pad), trim ${trim}`
   );
   return report;
 }
 
-const report = buildBody({ file: "body-half.tex", budget: PAGE_BUDGET.half });
-buildBody({ file: "body-quarter.tex", budget: PAGE_BUDGET.quarter });
+const report = buildBody({ file: "body-half.tex", trim: "half" });
+buildBody({ file: "body-quarter.tex", trim: "quarter" });
 report.forEach((line) => console.log("  " + line));

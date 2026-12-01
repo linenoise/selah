@@ -40,7 +40,7 @@
 % decorative hairlines stay light.
 \definecolor{ink}{HTML}{1D1C19}
 \definecolor{soft}{HTML}{322F28}    % body text, the description, the note
-\definecolor{label}{HTML}{463D2B}   % warm dark for the small-caps labels
+\definecolor{label}{HTML}{272115}   % near-black warm for the small-caps labels
 \definecolor{cite}{HTML}{243E57}    % the scripture citation
 \definecolor{rule}{HTML}{B9B3A6}    % decorative hairlines only (no text)
 \definecolor{vnum}{HTML}{595448}    % verse numbers
@@ -64,6 +64,14 @@
   BoldFont    = Fraunces-SemiBold ,
   ItalicFont  = Fraunces-Medium ,
 ]
+% A lighter Fraunces (the upright Medium) for the labels, so only the feeling
+% heading stays at the heavier SemiBold.
+\newfontfamily\headlight{Fraunces Head Medium}[
+  Extension = .ttf ,
+  UprightFont = Fraunces-Medium ,
+  BoldFont    = Fraunces-Medium ,
+  ItalicFont  = Fraunces-Medium ,
+]
 
 % ---------------------------------------------------------------- geometry
 % The smallest margins that still clear the unprintable border of a typical
@@ -75,9 +83,11 @@
     twoside, includehead=false, includefoot=false,
   }
 \else
+  % top is 10mm (not 6) so the back side's top-row pages still clear the
+  % printer's unprintable border after BACKSHIFT raises them ~3mm.
   \geometry{
     paperwidth=4.25in, paperheight=5.5in,
-    top=6mm, bottom=6mm, inner=9mm, outer=6mm,
+    top=10mm, bottom=6mm, inner=9mm, outer=6mm,
     twoside, includehead=false, includefoot=false,
   }
 \fi
@@ -92,23 +102,40 @@
 
 % Heading sizes scale with the trim: the half-sheet gets larger display type.
 \ifbk@half
-  \def\sz@title{40}\def\sz@titlel{44}
+  \def\sz@title{64}\def\sz@titlel{68}
   \def\sz@sub{16}\def\sz@subl{20}
   \def\sz@feeling{23}\def\sz@feelingl{26}
   \def\sz@contents{21}\def\sz@contentsl{27}
+  % body text (need / balance / quoted scripture); kept modest so each page can
+  % hold more quoted scripture (render.mjs fills to the budget).
+  \def\sz@body{12.5}\def\sz@bodyl{15.1}
+  \def\sz@cite{11}\def\sz@citel{13.2}
+  \def\sz@label{10.5}\def\sz@labell{12.6}
+  \def\sz@note{11}\def\sz@notel{13.2}
 \else
-  \def\sz@title{30}\def\sz@titlel{34}
+  \def\sz@title{48}\def\sz@titlel{52}
   \def\sz@sub{13}\def\sz@subl{16}
   \def\sz@feeling{18}\def\sz@feelingl{21}
-  \def\sz@contents{14}\def\sz@contentsl{18}
+  \def\sz@contents{13}\def\sz@contentsl{16.5}
+  \def\sz@body{11}\def\sz@bodyl{13.3}
+  \def\sz@cite{10}\def\sz@citel{12}
+  \def\sz@label{9.5}\def\sz@labell{11.4}
+  \def\sz@note{9.35}\def\sz@notel{11.2}
 \fi
+
+% The body text size is the "main content" knob. Redefine \normalsize to it so
+% the need, balance, and quoted-scripture text all grow together (the feeling
+% heading keeps its own explicit size). linespread still applies on top.
+\renewcommand\normalsize{\fontsize{\sz@body}{\sz@bodyl}\selectfont}
+\normalsize
 
 \newcommand{\softrule}{\par\noindent{\color{rule}\rule{\linewidth}{0.4pt}}\par}
 
-% small-caps letterspaced label, like the web app's "ROOT NEED"
+% small-caps letterspaced label, like the web app's "ROOT NEED" — lighter
+% weight (Fraunces Medium), sized with the body.
 \newcommand{\caplabel}[1]{%
-  {\headfont\footnotesize\color{label}\addfontfeature{LetterSpace=6.0}%
-   \MakeUppercase{#1}}}
+  {\headlight\fontsize{\sz@label}{\sz@labell}\selectfont\color{label}%
+   \addfontfeature{LetterSpace=6.0}\MakeUppercase{#1}}}
 
 % ---------------------------------------------------------------- title page
 % The merged first page. Top half: the name and subtitle, centred both ways.
@@ -129,9 +156,7 @@
   \vskip 5mm
   {\color{soft} #3\par}%
   \vfill
-  {\itshape\color{soft} #4\par}%
-  \vspace{1.5mm}%
-  {\footnotesize\color{soft} Scripture: World English Bible (public domain).\par}%
+  {\itshape\fontsize{\sz@note}{\sz@notel}\selectfont\color{soft} #4\par}%
   \endgroup
   \clearpage}
 
@@ -152,7 +177,7 @@
 \newcommand{\feeling}[1]{%
   \clearpage
   {\headfont\fontsize{\sz@feeling}{\sz@feelingl}\selectfont #1\par}
-  \vspace{0.5mm}{\color{rule}\rule{\linewidth}{0.6pt}}\par
+  \vspace{0.8mm}{\color{ink}\rule{\linewidth}{1.4pt}}\par
   \vspace{2.5mm}\nopagebreak}
 
 \newcommand{\need}[2]{%
@@ -166,27 +191,25 @@
 \newcommand{\scriptureopen}{\nopagebreak\caplabel{Scripture}\par\nopagebreak\vspace{0.8mm}}
 \newcommand{\scriptureclose}{\vspace{1mm}}
 
-% verse number: a raised dark marker (superscript sizes it; no extra shrink,
-% so it stays legible), like the web <sup class="vnum">
-\newcommand{\vnum}[1]{\textsuperscript{\color{vnum} #1}\,}
-
-% one quoted passage: the citation, then the text, both flush to the left
-% margin — the same rule as the need and balance lines above.
-\newcommand{\passage}[2]{%
-  \par\vspace{1mm}%
-  {\headfont\small\color{cite} #1}\par\nopagebreak
-  \ignorespaces #2\par}
+% one quoted passage: the quoted text first, then its book chapter:verse
+% citation on the line below it — same serif face and size as the quotation,
+% both flush to the left margin.
+\newcommand{\passage}[2]{% #1 = citation, #2 = quoted text
+  \par\vspace{2mm}%
+  \ignorespaces #2\par\nopagebreak\vspace{0.3mm}%
+  {\color{cite} #1\par}}
 
 \newcommand{\passagemissing}[1]{%
-  \par\vspace{1mm}%
-  {\itshape\color{soft}\small #1 — read in your own Bible.\par}}
+  \par\vspace{2mm}%
+  {\color{cite} #1\par}}
 
-% the longer passages, as references to open in one's own Bible — each on its
-% own line (render.mjs joins them with \\), stacked rather than run inline.
+% a remaining reference, listed within the same scripture section (no heading)
+% in the same serif face and size as the quotations. One \alsoread per
+% reference, with the same leading gap as \passage, so the spacing between all
+% citations is uniform.
 \newcommand{\alsoread}[1]{%
   \par\vspace{2mm}%
-  \caplabel{Read also}\par\nopagebreak\vspace{0.4mm}%
-  {\headfont\small\color{cite} #1\par}}
+  {\color{cite} #1\par}}
 
 % ---------------------------------------------------------------- blank page
 % Padding so the booklet folds into full sheets (see render.mjs).
