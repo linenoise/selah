@@ -21,13 +21,13 @@ LATEX   ?= xelatex
 NODE    ?= node
 BUILD   := build
 SCHEME  ?= cut
-# Raise the pocket's BACK side by this many points to cancel the printer's
-# duplex registration drift (the back prints low). 1/8 inch = 9 pt. The default
-# is calibrated for this author's printer, so every build — including the
-# downloads — comes out registered; `make BACKSHIFT=0 quarter` for a neutral
-# file, or another number for a different printer (print one and hold it to the
-# light to check the front and back cut lines coincide).
-BACKSHIFT ?= 9
+# Raise the pocket's BACK side by this many points to cancel a printer's duplex
+# registration drift (when the back prints low). 1/8 inch = 9 pt. The default is
+# 0 — no compensation — so every build, downloads included, draws the front and
+# back cut lines at the exact centre of the page, correct for a printer with no
+# drift. Set BACKSHIFT to a nonzero value only to tune out a specific printer's
+# drift (print one and hold it to the light to check the lines coincide).
+BACKSHIFT ?= 0
 LATEXOPTS := -interaction=nonstopmode -halt-on-error
 
 BODY_H   := $(BUILD)/body-half.tex

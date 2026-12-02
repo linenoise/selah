@@ -78,13 +78,14 @@ The file draws both cut lines at the exact centre of every page, so any
 front-to-back offset is the printer's **duplex registration drift** (the back
 prints a hair off from the front, in the paper-feed direction — that's why the
 horizontal line shifts but the vertical one stays put). `BACKSHIFT` (points;
-1/8 inch = 9 pt) raises everything on the pocket's back side to cancel it, and
-the **default is 9**, calibrated for this author's printer — so a plain `make`
-already produces registered pockets, downloads included.
+1/8 inch = 9 pt) raises everything on the pocket's back side to cancel it. The
+**default is 0** — no compensation — so a plain `make` draws the front and back
+cut lines dead centre, correct for a printer with no drift (downloads included).
+Only if your printer actually drifts do you set a nonzero value.
 
 ```bash
-make quarter                 # the default pocket (BACKSHIFT=9, pre-registered)
-make BACKSHIFT=0 quarter     # a printer-neutral pocket (no compensation)
+make quarter                 # the default pocket (BACKSHIFT=0, lines centred)
+make BACKSHIFT=9 quarter     # compensate a printer whose back prints 1/8in low
 make BACKSHIFT=11 quarter    # a different printer: retune and re-check
 ```
 
